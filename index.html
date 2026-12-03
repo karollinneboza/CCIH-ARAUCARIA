@@ -405,7 +405,7 @@ const DADOS_GLOBAL = {
     mes: "Jan",
     saidas: 574,
     pacDia: 775,
-    iras: 3,
+    iras: 4,
     cirurgias: 430,
     obitos: 0,
     limpas: 301,
@@ -549,7 +549,7 @@ const DADOS_GLOBAL = {
     mes: "Fev",
     saidas: 520,
     pacDia: 618,
-    iras: 2,
+    iras: 3,
     cirurgias: 384,
     obitos: 0,
     limpas: 323,
@@ -934,7 +934,7 @@ const DADOS_UTI = {
     ituNsvd: 1
   }, {
     mes: "Out",
-    admissoes: 19,
+    admissoes: 72,
     pacDia: 195,
     svdDia: 48,
     cvcDia: 39,
@@ -2731,7 +2731,7 @@ const DADOS_HIGIENE = {
     alcoolSetorII: 4500,
     alcoolCC: 0,
     alcoolHotelaria: 0,
-    saboneteUTI: 18000,
+    saboneteUTI: 9000,
     saboneteSetorI: 6500,
     saboneteSetorII: 6500,
     saboneteCC: 0,
@@ -6344,8 +6344,8 @@ function DashboardISC({
     });
   });
   const ssiLData = iscData.slice(0, mesIdx + 1).map((m, i) => {
-    const limpas = ["outras_limpas", "gastroplastia", "mastectomia", "herniorrafia", "histerectomia", "mamoplastia", "artroplastiaJoelho", "artroplastiaQuadril", "colecistectomia", "artroscopiaJoelho", "artroscopiaOmbro"].reduce((s, k) => s + (m[k]?.total || 0), 0);
-    const iscL = ["outras_limpas", "gastroplastia", "mastectomia", "herniorrafia", "histerectomia", "mamoplastia", "artroplastiaJoelho", "artroplastiaQuadril", "colecistectomia", "artroscopiaJoelho", "artroscopiaOmbro"].reduce((s, k) => s + (m[k]?.isc || 0), 0);
+    const limpas = ["outras_limpas", "mastectomia", "herniorrafia", "mamoplastia", "artroplastiaJoelho", "artroplastiaQuadril", "artroscopiaJoelho", "artroscopiaOmbro"].reduce((s, k) => s + (m[k]?.total || 0), 0);
+    const iscL = ["outras_limpas", "mastectomia", "herniorrafia", "mamoplastia", "artroplastiaJoelho", "artroplastiaQuadril", "artroscopiaJoelho", "artroscopiaOmbro"].reduce((s, k) => s + (m[k]?.isc || 0), 0);
     return {
       mes: MESES[i],
       "SSI/L %": limpas > 0 ? +(iscL / limpas * 100).toFixed(3) : 0
